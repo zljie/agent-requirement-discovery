@@ -1,0 +1,53 @@
+{
+  "skill_name": "agent-requirement-discovery",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "生成企业智能体场景问卷：我们公司需要一个合同审批助手。现在的流程是：员工提交合同→部门经理审批→法务审核→财务复核→总经理终批。整个过程靠邮件飞来飞去，经常出现合同版本混乱、审批超时、法务意见遗漏等问题。我们希望这个Agent能帮员工跟踪合同审批进度、提醒审批人及时处理、回答合同条款相关问题。",
+      "expected_output": "应产出结构化的需求包，包含：1）场景描述（合同审批跟踪、审批提醒、条款问答三个核心场景）；2）角色定义（员工、部门经理、法务、财务、总经理）；3）业务对象（Contract合同、Approval审批、Clause条款）；4）对象关系（合同→审批记录的一对多关系）；5）业务动作（查询审批进度、发送审批提醒、查询合同条款）；6）规则策略（审批超时预警、权限隔离、敏感条款标记）；7）Eval测试用例；8）Agent Blueprint汇总。输出应为结构化的YAML格式。",
+      "files": [],
+      "assertions": [
+        {"name": "contains_agent_blueprint", "description": "输出包含 agent_blueprint 节点，含 name/domain/capability_level/target_users"},
+        {"name": "contains_scenario_package", "description": "输出包含 scenario_package，至少有3个场景（审批跟踪、提醒、条款问答）"},
+        {"name": "contains_question_package_20plus", "description": "输出包含 question_package，至少有20条真实用户问题"},
+        {"name": "ontology_objects_defined", "description": "本体对象至少包含 Contract/Approval/Clause 三类核心对象"},
+        {"name": "ontology_relations_defined", "description": "定义了对象关系，如合同到审批记录的一对多关系"},
+        {"name": "actions_coverage", "description": "至少定义了查询审批进度、发送审批提醒、查询合同条款三个Action"},
+        {"name": "policies_defined", "description": "定义了审批超时预警、数据权限隔离等策略规则"},
+        {"name": "eval_cases_defined", "description": "至少5个Eval测试用例，包含口语化表达"},
+        {"name": "structured_yaml_format", "description": "输出为完整的结构化YAML格式，可直接导入平台"}
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "生成企业智能体场景问卷：我想做一个IT运维助手，面向公司内部员工。主要解决三大问题：1）员工遇到电脑/网络/系统问题时不知道怎么报修，经常在微信群里喊；2）IT支持团队收到的报修信息不完整，来回沟通浪费大量时间；3）常见问题（密码重置、VPN连接、打印机配置）重复率很高，占用了IT团队60%的时间。希望Agent能自动收集故障信息、引导员工自助解决常见问题、对接工单系统自动创建和分派工单。",
+      "expected_output": "应产出结构化的需求包，包含：1）场景定义（故障报修、自助排查、工单管理）；2）角色（普通员工、IT支持、系统管理员）；3）业务对象（Ticket工单、KnowledgeBase知识库、Device设备）；4）关联关系；5）Action（创建工单、查询知识库、查询工单状态、分派工单）；6）Policy（SLA超时升级、敏感系统额外审批、自动关闭规则）；7）Eval用例（包含口语化报修表达如'我电脑好卡'、'上不了网了'）；8）完整的YAML格式Agent Blueprint。",
+      "files": [],
+      "assertions": [
+        {"name": "contains_agent_blueprint", "description": "输出包含 agent_blueprint，含 name/domain/capability_level/target_users"},
+        {"name": "three_scenarios", "description": "场景包至少包含故障报修、自助排查、工单管理三个场景"},
+        {"name": "colloquial_questions", "description": "问题包包含口语化IT报修表达，如'电脑好卡''上不了网了'等"},
+        {"name": "ticket_kb_device_objects", "description": "定义了 Ticket/KnowledgeBase/Device 等核心本体对象"},
+        {"name": "sla_policies", "description": "策略包包含 SLA 超时升级、自动关闭等运维规则"},
+        {"name": "eval_with_colloquial", "description": "Eval用例覆盖口语化表达和常见故障描述"}
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "生成企业智能体场景问卷：我们公司财务部门想做一个人力成本分析Agent。财务经理和HR BP经常需要分析各部门的人力成本构成、同比环比变化、预算执行率。现在财务每个月从SAP导出Excel，手工做透视表和图表，一份报告要做3天。希望Agent能：1）回答人力成本相关的自然语言查询（如'研发部上个月的人力成本是多少？比去年同期涨了多少？'）；2）自动生成月度人力成本分析报告；3）当某个部门人力成本超出预算80%时主动预警。注意：人力成本数据敏感，需要严格的权限控制，不同部门经理只能看自己部门的。",
+      "expected_output": "应产出结构化需求包，包含：1）场景（成本查询、报告生成、预算预警）；2）角色（财务经理、HR BP、部门经理，按部门隔离数据权限）；3）业务对象（Department部门、Employee员工、CostItem成本项、Budget预算）；4）对象关系（部门→员工一对多，员工→成本项一对多，部门→预算一对一）；5）Action（查询人力成本、生成月度报告、预算预警推送、同比环比计算）；6）Policy（部门级数据隔离、敏感字段脱敏、预警阈值规则）；7）数据来源（SAP Excel导出）；8）Eval用例；9）完整YAML格式Agent Blueprint。",
+      "files": [],
+      "assertions": [
+        {"name": "contains_agent_blueprint", "description": "输出包含 agent_blueprint"},
+        {"name": "cost_query_report_alert_scenarios", "description": "三个核心场景：成本查询、报告生成、预算预警"},
+        {"name": "question_20plus_detailed", "description": "至少20条问题，包含多维度自然语言成本查询"},
+        {"name": "four_ontology_objects", "description": "定义了 Department/Employee/CostItem/Budget 四个核心本体对象"},
+        {"name": "ontology_relations_cardinality", "description": "对象关系包含正确的基数定义（一对多、一对一）"},
+        {"name": "data_isolation_policy", "description": "策略包含部门级数据隔离规则"},
+        {"name": "data_source_sap", "description": "数据来源部分提及 SAP Excel 导出"},
+        {"name": "context_requirements", "description": "上下文需求包含用户身份和组织上下文"},
+        {"name": "structured_yaml", "description": "输出为完整结构化YAML格式"}
+      ]
+    }
+  ]
+}
